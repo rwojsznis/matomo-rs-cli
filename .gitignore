@@ -1,0 +1,11 @@
+/target
+Cargo.lock.orig
+*.rs.bk
+.idea/
+.vscode/
+.DS_Store
+lcov.info
+
+# Local mise overrides: the Matomo URL and token for trying the CLI on a real
+# instance. Start from mise.local.toml.example. Never commit.
+mise.local.toml

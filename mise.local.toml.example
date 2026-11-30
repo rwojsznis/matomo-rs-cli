@@ -1,0 +1,32 @@
+# Local settings for trying matomo-cli on a real Matomo.
+#
+#   cp mise.local.toml.example mise.local.toml
+#
+# mise.local.toml is in .gitignore: never commit it. mise loads it on top of
+# mise.toml, so `mise exec -- …` and `mise run …` see these variables.
+#
+# The integration tests remove every MATOMO_* variable from the binary they
+# spawn, so a real token here cannot send a request from `mise run test`.
+# Only the opt-in live tests use them:
+#   mise exec -- cargo test --test live -- --ignored
+#
+# Try the CLI with:
+#   mise exec -- cargo run -q -- matomo-version
+#   mise exec -- cargo run -q -- sites list
+#   mise exec -- cargo run -q -- report VisitsSummary.get --period day --date last7
+
+[env]
+# The Matomo root.
+MATOMO_URL = "https://example.matomo.cloud/"
+
+# An auth token with view access. Keep it out of this file if you can: read
+# it from your password manager instead, for example
+#   MATOMO_TOKEN_AUTH = "{{ exec(command='op read op://Private/matomo/password') }}"
+# (mise runs the command each time it loads the file.)
+# MATOMO_TOKEN_AUTH = "…"
+
+# The default --id-site.
+# MATOMO_ID_SITE = "1"
+
+# The site the live tests read (tests/live.rs).
+# MATOMO_LIVE_ID_SITE = "1"
